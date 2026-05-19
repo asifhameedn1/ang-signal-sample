@@ -1,0 +1,30 @@
+<div class="container">
+    <h1>NgRx Signals Entity Example</h1>
+
+    <div class="actions">
+        <button (click)="onAddUser()">Add User</button>
+    </div>
+
+    <ng-container *ngIf="isLoading()">
+        <div class="loading">Loading users...</div>
+    </ng-container>
+
+    <ng-container *ngIf="error()">
+        <div class="error">{{ error() }}</div>
+    </ng-container>
+
+    <ul class="user-list">
+        <li *ngFor="let user of entities(); trackBy: trackById" class="user-item">
+            <div class="user-info">
+                <strong>{{ user.name }}</strong> ({{ user.email }}) - 
+                <span [class.active]="user.isActive" [class.inactive]="!user.isActive">
+                    {{ user.isActive ? 'Active' : 'Inactive' }}
+                </span>
+            </div>
+            <div class="user-actions">
+                <button (click)="onToggleActive(user)">Toggle Status</button>
+                <button (click)="onRemoveUser(user.id)" class="delete-btn">Delete</button>
+            </div>
+        </li>
+    </ul>
+</div>
